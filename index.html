@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monday Olive | Daily dose of glow</title>
+<meta name="description" content="Early harvest olive oil from Greece. Human made is the new luxury.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF4D3;--butter:#F5D84A;--ink:#1C2411;--leaf:#6F8233;--amber:#E8A33D;--d:'Outfit',system-ui,sans-serif;--s:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 18px/1.5 var(--d);overflow-x:hidden}
+h1,h2,h3{font-family:var(--d);font-weight:900;letter-spacing:-.04em;line-height:.92}
+em{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:0}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:16px 28px;font:800 16px var(--d);text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);background:var(--leaf)}
+.btn.y{background:var(--butter);color:var(--ink)}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--butter);width:0;z-index:50}
+#load{position:fixed;inset:0;background:var(--butter);z-index:99;display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.2,1),border-radius 1s;border-radius:0 0 50% 50%/0 0 12% 12%}
+#load.go{transform:translateY(-105%)}
+#load b{font:900 min(34vw,200px)/1 var(--d);letter-spacing:-.08em;animation:pop 1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;transition:transform .4s}
+nav.h{transform:translateY(-110%)}
+.logo{width:46px;height:46px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font:900 22px var(--d);letter-spacing:-.08em;color:#E9C62F;text-decoration:none;box-shadow:0 2px 0 var(--ink)}
+nav .btn{padding:11px 20px;font-size:14px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:110px 0 60px;background:radial-gradient(circle at 75% 30%,#fff6b8,transparent 55%)}
+.hero h1{font-size:clamp(56px,13vw,170px)}
+.hero h1 span{display:inline-block;overflow:hidden;vertical-align:top}
+.hero h1 span i{display:inline-block;font-style:normal;transform:translateY(110%);animation:up 1s .3s cubic-bezier(.2,.8,.2,1) forwards;animation-play-state:paused}
+body.on .hero h1 i{animation-play-state:running}
+.hero h1 span:nth-child(2) i{animation-delay:.45s}.hero h1 span:nth-child(3) i{animation-delay:.6s}
+@keyframes up{to{transform:none}}
+.hero p{max-width:460px;margin:26px 0 30px;font-size:20px}
+.ring{position:absolute;right:max(4vw,16px);bottom:9vh;width:min(36vw,190px);animation:spin 18s linear infinite}
+.ring text{font:800 15px var(--d);letter-spacing:.2em;fill:var(--ink);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lf{position:absolute;width:var(--w);height:var(--w);background:var(--c);border-radius:0 100% 0 100%;left:var(--x);top:-8%;opacity:.8;animation:fall var(--t) var(--dl) linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),115vh) rotate(540deg)}}
+/* marquee */
+.mq{background:var(--ink);color:var(--butter);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.5deg);margin:-10px -20px}
+.mq div{display:inline-block;font:900 clamp(26px,5vw,54px) var(--d);letter-spacing:-.03em;animation:mq 22s linear infinite}
+.mq em{color:var(--cream)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* tree */
+#story{height:420vh;position:relative;background:linear-gradient(var(--cream),#EFE9A8 60%,#E6DE8A)}
+.stick{position:sticky;top:0;height:100svh;display:grid;align-content:center;overflow:hidden}
+.stick .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.stage{perspective:1100px;height:min(62svh,520px);display:grid;place-items:center;cursor:grab;touch-action:pan-y;position:relative}
+.stage:active{cursor:grabbing}
+.sun{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--butter),#F5D84A00 70%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12)}}
+#tree{position:relative;width:300px;height:380px;transform-style:preserve-3d}
+#tree svg{position:absolute;left:0;top:0;width:300px;height:375px;overflow:visible}
+.gnd{position:absolute;left:50%;top:92%;width:340px;height:340px;margin:-170px;border-radius:50%;background:radial-gradient(#8a9a4a 0 35%,#B9B65F 36% 60%,#D5CF7A00 61%);transform:rotateX(90deg)}
+.hint{position:absolute;bottom:0;font:italic 20px var(--s);opacity:.7}
+.arch{position:relative;width:min(80%,380px);aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 70px -25px #3b4a1a99,0 0 0 8px var(--cream),0 0 0 10px var(--ink);animation:sway 9s ease-in-out infinite}
+.arch img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 65%;will-change:transform}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#F5D84A33,transparent 40%,#E8A33D40);mix-blend-mode:soft-light;pointer-events:none}
+@keyframes sway{50%{transform:rotate(1.2deg) translateY(-8px)}}
+img.pl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 18px #3b4a1a55)}
+.steps{position:relative;height:300px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:.7s}
+.step.a{opacity:1;transform:none}
+.step small{font:800 14px var(--d);letter-spacing:.2em;color:var(--leaf)}
+.step h2{font-size:clamp(40px,6vw,74px);margin:10px 0 16px}
+.dots{display:flex;gap:8px;margin-top:14px}
+.dots i{width:30px;height:6px;border-radius:9px;background:#00000022;transition:.4s}
+.dots i.a{background:var(--ink);width:56px}
+/* dose */
+.dose{padding:130px 0;background:var(--ink);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+.dose h2{font-size:clamp(46px,9vw,120px)}
+.dose h2 em{color:var(--butter)}
+.dose p{max-width:480px;margin:18px auto 0;opacity:.8}
+.bw{position:relative;width:200px;margin:40px auto 10px}
+.bw svg{width:100%;display:block;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
+.drop{position:absolute;left:46%;top:2%;width:12px;height:16px;background:var(--butter);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0}
+.drop.f{animation:drip 1s cubic-bezier(.5,0,1,.6)}
+@keyframes drip{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(330px) scaleY(1.6)}}
+.spoon{width:130px;height:44px;margin:0 auto;position:relative;transition:.5s}
+.spoon:before{content:"";position:absolute;left:0;top:0;width:60px;height:36px;border-radius:0 0 60px 60px;background:#d9d6c4}
+.spoon:after{content:"";position:absolute;left:58px;top:12px;width:72px;height:8px;border-radius:8px;background:#d9d6c4}
+.spoon.full:before{box-shadow:inset 0 -22px 0 var(--butter),0 0 40px 8px #F5D84A99}
+.cnt{margin-top:22px;font:800 15px var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--butter);min-height:24px}
+/* club */
+.club{padding:120px 0;background:var(--butter);overflow:hidden}
+.club .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.club h2{font-size:clamp(44px,7vw,92px)}
+.card{perspective:900px}
+.cd{aspect-ratio:1.6;border-radius:24px;background:linear-gradient(135deg,var(--ink),#33421a);color:var(--butter);padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s;position:relative;box-shadow:0 30px 60px -20px #0006;overflow:hidden}
+.cd:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff33 50%,transparent 70%);transform:translateX(var(--sx,-100%))}
+.cd b{font:900 46px var(--d);letter-spacing:-.06em}
+.cd small{font:800 12px var(--d);letter-spacing:.25em}
+form{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+input{flex:1;min-width:200px;border:2px solid var(--ink);background:#fff8;border-radius:99px;padding:15px 22px;font:500 16px var(--d)}
+#ok{margin-top:14px;font:italic 24px var(--s);min-height:32px}
+footer{background:var(--ink);color:var(--cream);padding:70px 0 30px;overflow:hidden}
+footer h2{font-size:clamp(70px,22vw,300px);color:var(--butter);text-align:center;line-height:.8;margin-bottom:30px}
+footer p{text-align:center;opacity:.6;font-size:14px}
+@media(max-width:780px){.stick .wrap,.club .wrap{grid-template-columns:1fr}.stick .wrap{gap:0}.steps{height:230px}.stage{height:44svh}#tree{transform-origin:center;scale:.85}.ring{width:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 i{transform:none}#load{display:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="load"><b>mo</b></div>
+<nav id="nav"><a class="logo" href="#top" aria-label="Monday Olive">mo</a><a class="btn y" href="#club">Join the list</a></nav>
+
+<header class="hero" id="top"><div id="leaves"></div>
+<div class="wrap">
+<h1><span><i>Daily</i></span> <span><i>dose of</i></span> <span><i><em>glow.</em></i></span></h1>
+<p class="rv">Early harvest olive oil from Greece. Picked green, made by humans, poured on everything.</p>
+<a class="btn rv" href="#story">See where it grows ↓</a></div>
+<svg class="ring" viewBox="0 0 200 200"><defs><path id="c" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#c">early harvest ✦ product of greece ✦ human made ✦</textPath></text><circle cx="100" cy="100" r="40" fill="#F5D84A"/><text x="100" y="116" text-anchor="middle" style="font:900 44px Outfit,sans-serif;letter-spacing:-4px;text-transform:none">mo</text></svg>
+</header>
+
+<div class="mq"><div id="m"></div></div>
+
+<section id="story"><div class="stick"><div class="wrap">
+<div class="stage" id="stage"><div class="sun"></div><div id="tree"><div class="gnd"></div></div><span class="hint">drag to spin the tree</span></div>
+<div><div class="steps" id="steps">
+<div class="step a"><small>01 / THE GROVE</small><h2>Olives, <em>still green.</em></h2><p>Early harvest means picking olives before they ripen. It usually gives a greener, more peppery oil.</p></div>
+<div class="step"><small>02 / THE HARVEST</small><h2>Human <em>hands.</em></h2><p>Human made is the new luxury. Real groves, real people, real harvest season.</p></div>
+<div class="step"><small>03 / THE BOTTLE</small><h2>Dark glass, <em>no fuss.</em></h2><p>Bottled to protect the oil, labelled with what is in it and where it comes from: Greece.</p></div>
+<div class="step"><small>04 / YOUR KITCHEN</small><h2>Every <em>Monday.</em> And Tuesday.</h2><p>On toast, on salads, off a spoon. Your daily dose, your way.</p></div>
+</div><div class="dots" id="dots"><i class="a"></i><i></i><i></i><i></i></div></div>
+</div></div></section>
+
+<section class="dose"><div class="wrap">
+<h2 class="rv">Take your <em>daily dose</em> of glow.</h2>
+<p class="rv">Go on. Pour one.</p>
+<div class="bw"><svg viewBox="0 0 100 260"><rect x="38" y="0" width="24" height="34" rx="6" fill="#F5D84A"/><path d="M40 34h20v30c0 14 28 28 28 56v120a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14V120c0-28 28-42 28-56z" fill="#1d2a0e" stroke="#6F8233" stroke-width="2"/><rect x="12" y="130" width="76" height="82" fill="#FAF4D3"/><text x="50" y="164" text-anchor="middle" style="font:900 15px Outfit,sans-serif;letter-spacing:-1px" fill="#1C2411">monday olive</text><text x="50" y="182" text-anchor="middle" style="font:italic 11px 'Instrument Serif',serif" fill="#1C2411">early harvest</text><text x="50" y="200" text-anchor="middle" style="font:800 5px Outfit,sans-serif;letter-spacing:1.5px" fill="#6F8233">PRODUCT OF GREECE</text></svg><div class="drop" id="drop"></div></div>
+<div class="spoon" id="spoon"></div>
+<div class="cnt" id="cnt"></div><br>
+<button class="btn y" id="pour">Pour my daily dose</button>
+</div></section>
+
+<section class="club" id="club"><div class="wrap">
+<div><h2 class="rv">The Mediterranean <em>Health Club.</em></h2><p class="rv" style="margin-top:18px;max-width:420px">Announcements soon. Be member number one, and hear about the first harvest before anyone else.</p>
+<form id="f"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn">Count me in</button></form><div id="ok"></div></div>
+<div class="card rv"><div class="cd" id="cd"><small>MEDITERRANEAN HEALTH CLUB</small><b>mo</b><small>FOUNDING MEMBER ✦ No. 0001</small></div></div>
+</div></section>
+
+<footer><h2>monday<br><em>olive</em></h2><p>Demo concept by Pallvit. Content is placeholder until real details are shared. Tree photo: Achim Ruhnau / Unsplash. © Monday Olive</p></footer>
+
+<script>
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+// loader
+addEventListener('load',()=>setTimeout(()=>{$('#load').classList.add('go');document.body.classList.add('on')},rm?0:1500));
+// marquee + leaves
+const t='Human made is the new luxury ✦ <em>Daily dose of glow</em> ✦ Early harvest ✦ Product of Greece ✦ ';$('#m').innerHTML=t.repeat(4);
+const L=$('#leaves'),cs=['#6F8233','#9BAB5A','#B7C47D','#F5D84A'];
+for(let i=0;i<(innerWidth<700?8:16);i++){const s=document.createElement('span');s.className='lf';s.style.cssText=`--w:${10+rnd()*18}px;--c:${cs[i%4]};--x:${rnd()*100}%;--t:${9+rnd()*10}s;--dl:-${rnd()*14}s;--dx:${(rnd()-.5)*160}px`;L.appendChild(s)}
+// procedural olive tree: crossed planes rotate in 3D
+const tree=$('#tree'),N=7,lc=['#7d8f3c','#9bab5a','#b7c47d','#5f7330','#a4b36b'];
+for(let p=0;p<N;p++){let s='<svg viewBox="0 0 400 500"><g stroke="#4a3b2a" fill="none" stroke-linecap="round"><path stroke-width="22" d="M195 490C165 430 215 400 190 340C175 300 150 280 120 235"/><path stroke-width="15" d="M190 345C205 310 235 290 275 240"/><path stroke-width="11" d="M178 410C145 390 125 365 100 335"/></g>';
+for(let i=0;i<95;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*140,x=200+Math.cos(a)*r*1.15,y=185+Math.sin(a)*r*.78;s+=`<ellipse cx="${x|0}" cy="${y|0}" rx="${13+rnd()*6|0}" ry="4.5" fill="${lc[i%5]}" transform="rotate(${rnd()*180|0} ${x|0} ${y|0})"/>`}
+for(let i=0;i<9;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*125;s+=`<circle cx="${200+Math.cos(a)*r*1.1|0}" cy="${185+Math.sin(a)*r*.75|0}" r="6.5" fill="${i%3?'#2d3a1a':'#8da04a'}"/>`}
+const d=document.createElement('div');d.innerHTML=s+'</svg>';const sv=d.firstChild;sv.style.transform=`rotateY(${p*180/N}deg)`;tree.appendChild(sv)}
+// real photo tree: 3 crossed copies (one mirrored) so it never turns paper-thin. Falls back to the drawn tree if the file is missing.
+const pic=new Image();pic.onload=()=>{tree.querySelectorAll('svg').forEach(s=>s.remove());const w=330,h=w*pic.naturalHeight/pic.naturalWidth;tree.style.width=w+'px';tree.style.height=h+'px';
+for(let p=0;p<3;p++){const m=document.createElement('img');m.src=pic.src;m.alt='';m.draggable=false;m.className='pl';m.style.transform=`rotateY(${p*60}deg)${p==1?' scaleX(-1)':''}`;tree.appendChild(m)}};
+pic.src='olive-tree.webp';
+// scroll + drag rotation
+const story=$('#story'),st=[...document.querySelectorAll('.step')],dt=[...document.querySelectorAll('#dots i')];
+let drag=0,vel=0,down=0,lx=0,prog=0,auto=0,vis=true;
+const stage=$('#stage');
+stage.addEventListener('pointerdown',e=>{down=1;lx=e.clientX});
+addEventListener('pointerup',()=>down=0);
+addEventListener('pointermove',e=>{if(down){vel=(e.clientX-lx)*.5;drag+=vel;lx=e.clientX}});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(story);
+const nav=$('#nav');let ly=0;
+function frame(){
+ const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=y/h*100+'%';nav.classList.toggle('h',y>ly&&y>200);ly=y;
+ if(vis){const r=story.getBoundingClientRect();prog=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));auto+=rm?0:.25;if(!down){drag+=vel;vel*=.94}
+  tree.style.transform=`rotateX(-6deg) rotateY(${prog*540+drag+auto}deg)`;
+  const k=Math.min(3,Math.floor(prog*4));st.forEach((s,i)=>s.classList.toggle('a',i==k));dt.forEach((s,i)=>s.classList.toggle('a',i==k))}
+ requestAnimationFrame(frame)}frame();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// dose
+let n=0;const msg=['Dose taken. Glow +1 ✦','Glowing already ✦','Okay, you are basically an olive tree ✦','Same time Monday? ✦'];
+$('#pour').onclick=()=>{const d=$('#drop'),sp=$('#spoon');d.classList.remove('f');void d.offsetWidth;d.classList.add('f');setTimeout(()=>{sp.classList.add('full');$('#cnt').textContent=msg[n++%msg.length]+'  ('+n+')'},900);setTimeout(()=>sp.classList.remove('full'),2600)};
+// club
+const cd=$('#cd');cd.parentElement.addEventListener('pointermove',e=>{const r=cd.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cd.style.transform=`rotateY(${x*22}deg) rotateX(${-y*22}deg)`;cd.style.setProperty('--sx',x*200+'%')});
+cd.parentElement.addEventListener('pointerleave',()=>cd.style.transform='');
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent='You are on the list. Welcome to the club ✦';e.target.reset()};
+</script>
+</body>
+</html>
